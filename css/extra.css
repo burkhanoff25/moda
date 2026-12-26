@@ -1,0 +1,117 @@
+/* Extra styles that Tailwind utilities can't express cleanly */
+
+/* Underline that grows from the left on hover */
+.link-underline {
+  position: relative;
+  display: inline-block;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0.35);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.link-underline:hover::after {
+  transform: scaleX(1);
+}
+
+/* Solid black button with a sliding overlay */
+.btn-dark {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+  padding: 0.9rem 2rem;
+  background: #000;
+  color: #fff;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: color 0.4s ease;
+  z-index: 0;
+}
+.btn-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform: translateX(-101%);
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  z-index: -1;
+}
+.btn-dark:hover {
+  color: #000;
+}
+.btn-dark:hover::before {
+  transform: translateX(0);
+}
+
+/* Scroll reveal (toggled by js/script.js) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Product card image zoom */
+.product-media img {
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.product-card:hover .product-media img {
+  transform: scale(1.06);
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Side panel (native <dialog>) */
+.panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: min(420px, 100vw);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  overflow-y: auto;
+  background: #f4f3f0;
+  color: #171717;
+}
+.panel[open] {
+  animation: panelIn 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.panel::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+@keyframes panelIn {
+  from { transform: translateX(100%); }
+}
+html:has(.panel[open]) {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

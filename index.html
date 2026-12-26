@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NB — Moda harakat bilan birga</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          keyframes: {
+            fadeUp: { '0%': { opacity: '0', transform: 'translateY(24px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+            fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+            slideInRight: { '0%': { transform: 'translateX(100%)' }, '100%': { transform: 'translateX(0)' } },
+            scaleIn: { '0%': { opacity: '0', transform: 'scale(.96)' }, '100%': { opacity: '1', transform: 'scale(1)' } },
+            wordReveal: { '0%': { transform: 'translateY(100%)' }, '100%': { transform: 'translateY(0)' } },
+            pulseSoft: { '0%,100%': { transform: 'scale(1)' }, '50%': { transform: 'scale(1.15)' } },
+            toastIn: { '0%': { opacity: '0', transform: 'translateY(16px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } }
+          },
+          animation: {
+            'fade-up': 'fadeUp 1s cubic-bezier(.2,.7,.2,1) both',
+            'fade-in': 'fadeIn 1.2s ease both',
+            'slide-in-right': 'slideInRight .35s cubic-bezier(.2,.7,.2,1) both',
+            'scale-in': 'scaleIn .8s cubic-bezier(.2,.7,.2,1) both',
+            'word-reveal': 'wordReveal 1.1s cubic-bezier(.2,.7,.2,1) both',
+            'pulse-soft': 'pulseSoft .4s ease',
+            'toast-in': 'toastIn .3s ease both'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/extra.css" />
+</head>
+<body class="bg-[#ece9e4] text-neutral-900 font-sans antialiased overflow-x-hidden">
+
+  <!-- Top bar -->
+  <div class="bg-black text-white text-[10px] sm:text-[11px] tracking-[0.18em] uppercase">
+    <div class="mx-auto max-w-7xl px-4 h-9 flex items-center justify-between">
+      <p class="truncate">500 000 so'mdan yuqori buyurtmalarga bepul yetkazib berish</p>
+      <nav class="hidden sm:flex items-center gap-3">
+        <a href="#" data-panel="app" class="hover:opacity-60 transition">Ilovani yuklab olish</a>
+        <span class="opacity-40">|</span>
+        <a href="#" data-panel="track" class="hover:opacity-60 transition">Buyurtmani kuzatish</a>
+        <span class="opacity-40">|</span>
+        <a href="#" data-panel="help" class="hover:opacity-60 transition">Yordam</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header id="siteHeader" class="sticky top-0 z-40 bg-[#ece9e4]/90 backdrop-blur transition-shadow duration-300">
+    <div class="mx-auto max-w-7xl px-4 lg:px-8 h-20 grid grid-cols-3 items-center">
+      <!-- Left nav -->
+      <nav class="hidden lg:flex items-center gap-8 text-[11px] tracking-[0.22em] uppercase">
+        <a href="#best" data-cat="Erkaklar" class="link-underline">Erkaklar</a>
+        <a href="#best" data-cat="Ayollar" class="link-underline">Ayollar</a>
+        <a href="#best" data-cat="Bolalar" class="link-underline">Bolalar</a>
+        <a href="#best" data-cat="Go'zallik" class="link-underline">Go'zallik</a>
+      </nav>
+      <button id="menuBtn" class="lg:hidden justify-self-start p-2 -ml-2" aria-label="Menyu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+
+      <a href="#" class="justify-self-center text-3xl sm:text-4xl font-black tracking-[0.2em]">NB</a>
+
+      <div class="justify-self-end flex items-center gap-4 sm:gap-5 text-[11px] tracking-[0.18em] uppercase">
+        <button class="hidden md:flex items-center gap-2 hover:opacity-60 transition" data-panel="search" aria-label="Qidiruv">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
+          <span>Qidiruv</span>
+        </button>
+        <button class="hidden md:flex items-center gap-2 hover:opacity-60 transition" data-panel="login" aria-label="Kirish">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path stroke-linecap="round" d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+          <span data-user>Kirish</span>
+        </button>
+        <button class="relative hover:opacity-60 transition" data-panel="wish" aria-label="Sevimlilar">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>
+          <span id="wishCount" class="absolute -top-1.5 -right-2 min-w-4 h-4 px-1 rounded-full bg-black text-white text-[9px] leading-4 text-center hidden">0</span>
+        </button>
+        <button id="cartBtn" data-panel="cart" class="whitespace-nowrap flex items-center gap-2 hover:opacity-60 transition" aria-label="Savat">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M5 8h14l-1 12H6L5 8Z"/><path stroke-linecap="round" d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span><span class="hidden sm:inline">Savat </span>(<span id="cartCount">0</span>)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="lg:hidden fixed inset-0 z-50 bg-[#ece9e4] hidden flex-col p-8 gap-6 overflow-y-auto text-sm tracking-[0.22em] uppercase">
+      <button id="closeMenu" class="self-end p-2" aria-label="Yopish">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <a href="#best" data-cat="Erkaklar">Erkaklar</a>
+      <a href="#best" data-cat="Ayollar">Ayollar</a>
+      <a href="#best" data-cat="Bolalar">Bolalar</a>
+      <a href="#best" data-cat="Go'zallik">Go'zallik</a>
+      <hr class="border-black/20" />
+      <button data-panel="search" class="text-left uppercase tracking-[0.22em]">Qidiruv</button>
+      <button data-panel="login" class="text-left uppercase tracking-[0.22em]"><span data-user>Kirish</span></button>
+      <button data-panel="track" class="text-left uppercase tracking-[0.22em]">Buyurtmani kuzatish</button>
+      <button data-panel="help" class="text-left uppercase tracking-[0.22em]">Yordam</button>
+      <button data-panel="app" class="text-left uppercase tracking-[0.22em]">Ilovani yuklab olish</button>
+    </div>
+
+  <!-- Hero -->
+  <section class="bg-[#ece9e4] overflow-hidden">
+    <div class="mx-auto max-w-7xl px-4 lg:px-8 py-10 lg:py-14 grid gap-8 lg:grid-cols-2 lg:grid-rows-[1fr_auto] lg:gap-x-12">
+      <div class="flex flex-col">
+        <p class="animate-fade-up text-[11px] tracking-[0.4em] uppercase leading-6" style="animation-delay:.1s">
+          Moda<br />harakat bilan<br />birga
+        </p>
+        <div class="mt-2 h-px w-10 bg-black/60 animate-fade-in" style="animation-delay:.3s"></div>
+
+        <!-- Giant wordmark -->
+        <h1 class="mt-6 lg:my-auto select-none overflow-hidden">
+          <span class="block -ml-[0.06em] text-[56vw] sm:text-[44vw] lg:text-[30vw] xl:text-[400px] leading-[0.85] font-semibold tracking-tight text-black animate-word-reveal" style="animation-delay:.2s">NB</span>
+        </h1>
+      </div>
+
+      <!-- Hero image -->
+      <div class="lg:col-start-2 lg:row-start-1 lg:row-span-2 aspect-[4/5] sm:aspect-square lg:aspect-[4/5] lg:max-h-[720px] w-full animate-scale-in" style="animation-delay:.35s">
+        <img src="images/hero.jpg" alt="Qora charm kurtka kiygan model" width="900" height="1200" class="w-full h-full object-cover rounded-sm" />
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-6 animate-fade-up" style="animation-delay:.6s">
+        <div class="flex flex-wrap items-center gap-6">
+          <a href="#best" class="btn-dark">Hozir xarid qiling</a>
+          <a href="#yangi" class="link-underline text-[11px] tracking-[0.2em] uppercase">Yangilarni ko'ring</a>
+        </div>
+        <p class="hidden xl:block text-right text-[11px] tracking-[0.35em] uppercase leading-6">Yangi kolleksiya<br />2026</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section id="kategoriyalar" class="bg-black text-white">
+    <div class="mx-auto max-w-7xl px-4 lg:px-8 py-10 grid gap-8 md:grid-cols-3">
+      <a href="#best" data-cat="Erkaklar" data-reveal class="group flex items-center gap-5 reveal">
+        <div class="w-20 h-24 shrink-0 overflow-hidden bg-neutral-700">
+          <img src="images/erkaklar.jpg" alt="Erkaklar kiyimlari" width="900" height="1200" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+        </div>
+        <div class="flex-1">
+          <h3 class="text-sm tracking-[0.25em] uppercase">Erkaklar</h3>
+          <p class="mt-2 text-sm text-white/70">Har kunlik zamonaviy asoslar.</p>
+          <span class="mt-3 inline-flex items-center gap-2 text-[11px] tracking-[0.2em] uppercase link-underline">
+            Erkaklar bo'limi
+            <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+      <a href="#best" data-cat="Ayollar" data-reveal class="group flex items-center gap-5 reveal" style="transition-delay:.1s">
+        <div class="w-20 h-24 shrink-0 overflow-hidden bg-neutral-700">
+          <img src="images/ayollar.jpg" alt="Ayollar kiyimlari" width="900" height="1200" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+        </div>
+        <div class="flex-1">
+          <h3 class="text-sm tracking-[0.25em] uppercase">Ayollar</h3>
+          <p class="mt-2 text-sm text-white/70">Ortiqcha bezaksiz uslub, har kuni.</p>
+          <span class="mt-3 inline-flex items-center gap-2 text-[11px] tracking-[0.2em] uppercase link-underline">
+            Ayollar bo'limi
+            <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+      <a href="#best" data-cat="Bolalar" data-reveal class="group flex items-center gap-5 reveal" style="transition-delay:.2s">
+        <div class="w-20 h-24 shrink-0 overflow-hidden bg-neutral-700">
+          <img src="images/bolalar.jpg" alt="Bolalar kiyimlari" width="900" height="1200" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+        </div>
+        <div class="flex-1">
+          <h3 class="text-sm tracking-[0.25em] uppercase">Bolalar</h3>
+          <p class="mt-2 text-sm text-white/70">Qulaylik qiziqarli uslubga uchraydi.</p>
+          <span class="mt-3 inline-flex items-center gap-2 text-[11px] tracking-[0.2em] uppercase link-underline">
+            Bolalar bo'limi
+            <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- New season -->
+  <section id="yangi" class="scroll-mt-20 relative bg-neutral-400 overflow-hidden min-h-[560px] lg:min-h-[640px]">
+    <div class="absolute inset-0 bg-gradient-to-r from-neutral-300 via-neutral-400 to-neutral-500"></div>
+    <div class="relative mx-auto max-w-7xl px-4 lg:px-8 pt-16 pb-10 lg:py-28">
+      <p class="text-[11px] tracking-[0.4em] uppercase animate-fade-up">Yangi mavsum</p>
+      <h2 class="mt-6 text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[0.95] tracking-tight animate-fade-up" style="animation-delay:.15s">
+        YANGI<br />KAYFIYAT
+      </h2>
+      <p class="mt-6 max-w-xs text-sm leading-6 text-neutral-900/80 animate-fade-up" style="animation-delay:.3s">
+        Eng yangi kolleksiyani birinchilardan bo'lib kashf eting.
+      </p>
+      <a href="#best" class="btn-dark mt-8 inline-flex animate-fade-up" style="animation-delay:.45s">Kolleksiyani ko'rish</a>
+    </div>
+    <div class="relative lg:absolute lg:right-0 lg:bottom-0 h-[440px] sm:h-[600px] lg:h-full lg:w-[45%] px-4 lg:px-0 lg:pr-8 lg:pt-16 animate-fade-in">
+      <img src="images/yangi-mavsum.jpg" alt="Oq kostyum kiygan model" width="900" height="1200" loading="lazy" class="w-full h-full object-cover object-top rounded-t-sm" />
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="bg-[#ece9e4]">
+    <div class="mx-auto max-w-7xl px-4 lg:px-8 py-14 grid grid-cols-2 lg:grid-cols-4 gap-10">
+      <div data-reveal class="reveal flex items-start gap-4">
+        <svg class="w-7 h-7 shrink-0" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M3 6h11v10H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+        <div>
+          <h4 class="text-[11px] tracking-[0.2em] uppercase font-semibold">Tez yetkazib berish</h4>
+          <p class="mt-1 text-xs text-neutral-600">Tez va xavfsiz yetkazish.</p>
+        </div>
+      </div>
+      <div data-reveal class="reveal flex items-start gap-4" style="transition-delay:.1s">
+        <svg class="w-7 h-7 shrink-0" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M12 3 4 7v10l8 4 8-4V7l-8-4ZM4 7l8 4 8-4M12 11v10"/></svg>
+        <div>
+          <h4 class="text-[11px] tracking-[0.2em] uppercase font-semibold">Oson qaytarish</h4>
+          <p class="mt-1 text-xs text-neutral-600">15 kun ichida.</p>
+        </div>
+      </div>
+      <div data-reveal class="reveal flex items-start gap-4" style="transition-delay:.2s">
+        <svg class="w-7 h-7 shrink-0" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M12 3l2.4 2.1 3.2-.2.8 3.1 2.7 1.7-1.2 3 1.2 3-2.7 1.7-.8 3.1-3.2-.2L12 21l-2.4-2.1-3.2.2-.8-3.1-2.7-1.7 1.2-3-1.2-3 2.7-1.7.8-3.1 3.2.2L12 3Z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg>
+        <div>
+          <h4 class="text-[11px] tracking-[0.2em] uppercase font-semibold">Sifat kafolati</h4>
+          <p class="mt-1 text-xs text-neutral-600">Eng yaxshi sifat, eng yaxshi narx.</p>
+        </div>
+      </div>
+      <div data-reveal class="reveal flex items-start gap-4" style="transition-delay:.3s">
+        <svg class="w-7 h-7 shrink-0" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="1.5"/><path stroke-linecap="round" d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></svg>
+        <div>
+          <h4 class="text-[11px] tracking-[0.2em] uppercase font-semibold">Xavfsiz to'lov</h4>
+          <p class="mt-1 text-xs text-neutral-600">100% xavfsiz to'lov.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Best of NB -->
+  <section id="best" class="scroll-mt-20 bg-[#f4f3f0]">
+    <div class="mx-auto max-w-7xl px-4 lg:px-8 py-16">
+      <div class="flex items-end justify-between mb-8">
+        <h2 id="gridTitle" class="text-xl sm:text-2xl tracking-[0.2em] uppercase font-semibold" data-reveal>Eng yaxshisi — NB</h2>
+        <a href="#best" data-cat="" class="link-underline text-[11px] tracking-[0.2em] uppercase">Hammasini ko'rish</a>
+      </div>
+
+      <div id="productGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black text-white">
+    <div class="mx-auto max-w-7xl px-4 lg:px-8 py-14 grid gap-10 md:grid-cols-4 text-sm">
+      <div>
+        <p class="text-3xl font-black tracking-[0.2em]">NB</p>
+        <p class="mt-4 text-white/60 leading-6">Moda harakat bilan birga.</p>
+      </div>
+      <div>
+        <h5 class="text-[11px] tracking-[0.25em] uppercase mb-4">Xaridlar</h5>
+        <ul class="space-y-2 text-white/70">
+          <li><a href="#best" data-cat="Erkaklar" class="hover:text-white transition">Erkaklar</a></li>
+          <li><a href="#best" data-cat="Ayollar" class="hover:text-white transition">Ayollar</a></li>
+          <li><a href="#best" data-cat="Bolalar" class="hover:text-white transition">Bolalar</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 class="text-[11px] tracking-[0.25em] uppercase mb-4">Yordam</h5>
+        <ul class="space-y-2 text-white/70">
+          <li><a href="#" data-panel="track" class="hover:text-white transition">Buyurtmani kuzatish</a></li>
+          <li><a href="#" data-panel="help" class="hover:text-white transition">Qaytarish</a></li>
+          <li><a href="#" data-panel="help" class="hover:text-white transition">Aloqa</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 class="text-[11px] tracking-[0.25em] uppercase mb-4">Obuna bo'ling</h5>
+        <form id="subscribeForm" class="flex border-b border-white/40 focus-within:border-white transition">
+          <input type="email" required placeholder="Email manzilingiz" class="bg-transparent flex-1 py-2 outline-none placeholder:text-white/40 text-sm" />
+          <button class="px-2 hover:opacity-60 transition" aria-label="Yuborish">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+    <div class="border-t border-white/10">
+      <p class="mx-auto max-w-7xl px-4 lg:px-8 py-5 text-[11px] tracking-[0.2em] uppercase text-white/50">© 2026 NB. Barcha huquqlar himoyalangan.</p>
+    </div>
+  </footer>
+
+  <!-- Side panel: search, login, wishlist, cart, info -->
+  <dialog id="panel" class="panel" aria-labelledby="panelTitle">
+    <div class="flex items-center justify-between px-6 h-20 border-b border-black/10">
+      <h2 id="panelTitle" class="text-sm tracking-[0.25em] uppercase font-semibold"></h2>
+      <button id="panelClose" class="p-2 -mr-2 hover:opacity-60 transition" aria-label="Yopish">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div id="panelBody" class="p-6"></div>
+  </dialog>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 inset-x-0 mx-auto w-fit max-w-[90vw] z-50 hidden bg-black text-white text-xs tracking-[0.15em] uppercase px-5 py-3 shadow-xl"></div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
